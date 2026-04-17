@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SculptBody — Premium Shapewear for Every Body | Free Shipping Across Canada</title>
+  <meta name="description" content="Join 247,000+ Canadian women who chose to sculpt their confidence. Premium compression shapewear. 40% off + free shipping across Canada.">
+  <meta property="og:title" content="SculptBody — Premium Shapewear for Every Body">
+  <meta property="og:description" content="Join the Sculpt Sisterhood. 247K+ Canadian women trust SculptBody.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   SCULPTBODY — COMPLETE STYLESHEET
+   Edit colors/fonts here to rebrand instantly
+   ============================================ */
+
+/* ===== EDIT: BRAND COLORS ===== */
+:root {
+  --bg: #FAF8F5;
+  --bg2: #F3EDE6;
+  --white: #FFFFFF;
+  --text: #2C2019;
+  --text2: #6B5E52;
+  --text3: #9B8E82;
+  --accent: #B8704B;
+  --accent2: #D4946F;
+  --accent-light: #F5E6DA;
+  --gold: #C9A96E;
+  --black: #1A1410;
+  --danger: #C44D3F;
+  --success: #4CAF50;
+  --ff: 'Outfit', sans-serif;
+  --fd: 'Cormorant Garamond', serif;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+body { font-family:var(--ff); color:var(--text); background:var(--bg); overflow-x:hidden; line-height:1.6; font-weight:400; }
+a { color:inherit; text-decoration:none; }
+button { cursor:pointer; font-family:var(--ff); border:none; background:none; }
+img { max-width:100%; display:block; }
+::selection { background:var(--accent-light); color:var(--text); }
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-thumb { background:var(--accent2); border-radius:3px; }
+
+/* ===== ANNOUNCEMENT BAR ===== */
+.ann-bar { background:var(--black); color:var(--accent-light); text-align:center; padding:11px 16px; font-size:11px; letter-spacing:2.5px; text-transform:uppercase; font-weight:300; position:relative; overflow:hidden; }
+.ann-bar strong { color:#fff; font-weight:500; }
+.ann-pulse { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--success); margin-right:8px; animation:pulse 2s infinite; vertical-align:middle; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
+
+/* ===== NAVIGATION ===== */
+.nav { position:sticky; top:0; z-index:100; background:var(--bg); border-bottom:1px solid rgba(0,0,0,.04); transition:box-shadow .3s var(--ease); }
+.nav.scrolled { box-shadow:0 2px 30px rgba(0,0,0,.06); }
+.nav-inner { max-width:1240px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; padding:16px 5%; }
+.logo { font-family:var(--fd); font-size:26px; font-weight:500; letter-spacing:2px; }
+.logo span { color:var(--accent); font-style:italic; font-weight:400; }
+.nav-links { display:flex; gap:32px; }
+.nav-links a { font-size:12px; letter-spacing:1.8px; text-transform:uppercase; color:var(--text2); font-weight:400; position:relative; transition:color .3s; }
+.nav-links a:hover { color:var(--accent); }
+.nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:var(--accent); transition:width .3s var(--ease); }
+.nav-links a:hover::after { width:100%; }
+.nav-icons { display:flex; gap:14px; align-items:center; }
+.nav-icon { padding:4px; color:var(--text); transition:color .3s; position:relative; }
+.nav-icon:hover { color:var(--accent); }
+.nav-icon svg { width:20px; height:20px; }
+.cart-count { position:absolute; top:-4px; right:-6px; background:var(--accent); color:#fff; font-size:9px; width:17px; height:17px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:500; }
+.mobile-toggle { display:none; flex-direction:column; gap:5px; padding:4px; }
+.mobile-toggle span { width:22px; height:1.5px; background:var(--text); transition:all .3s var(--ease); display:block; }
+.mobile-menu { display:none; position:fixed; top:0; left:0; width:100%; height:100vh; background:var(--bg); z-index:99; padding:100px 5% 40px; }
+.mobile-menu.active { display:block; }
+.mobile-menu a { display:block; font-family:var(--fd); font-size:28px; padding:14px 0; border-bottom:1px solid rgba(0,0,0,.05); font-weight:400; }
+
+/* ===== HERO ===== */
+.hero { position:relative; min-height:620px; background:linear-gradient(140deg, #F5E6DA 0%, #EDD5C4 35%, #D4946F 100%); display:flex; align-items:center; overflow:hidden; }
+.hero-content { padding:60px 5%; max-width:580px; z-index:2; position:relative; }
+.hero-tag { font-size:11px; letter-spacing:5px; text-transform:uppercase; color:var(--accent); margin-bottom:24px; font-weight:500; opacity:0; animation:fadeUp .7s var(--ease) forwards; }
+.hero h1 { font-family:var(--fd); font-size:54px; font-weight:400; line-height:1.1; margin-bottom:22px; color:var(--black); opacity:0; animation:fadeUp .7s .15s var(--ease) forwards; }
+.hero h1 em { color:var(--accent); font-style:italic; }
+.hero-desc { font-size:15px; line-height:1.75; color:var(--text2); margin-bottom:36px; max-width:440px; font-weight:300; opacity:0; animation:fadeUp .7s .3s var(--ease) forwards; }
+.hero-cta { display:inline-flex; align-items:center; gap:12px; background:var(--black); color:#fff; padding:17px 44px; font-size:12px; letter-spacing:2.5px; text-transform:uppercase; font-weight:400; transition:all .4s var(--ease); opacity:0; animation:fadeUp .7s .45s var(--ease) forwards; }
+.hero-cta:hover { background:var(--accent); transform:translateY(-3px); box-shadow:0 12px 32px rgba(184,112,75,.35); }
+.hero-social { display:flex; align-items:center; gap:12px; margin-top:32px; font-size:13px; color:var(--text2); font-weight:300; opacity:0; animation:fadeUp .7s .6s var(--ease) forwards; }
+.hero-avatars { display:flex; }
+.hero-avatars .av { width:34px; height:34px; border-radius:50%; border:2.5px solid var(--bg); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:500; color:#fff; margin-left:-9px; }
+.hero-avatars .av:first-child { margin-left:0; }
+.hero-shapes { position:absolute; right:-40px; top:0; bottom:0; width:55%; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+.hero-shapes svg { width:100%; height:auto; opacity:.12; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* ===== TRUST BAR ===== */
+.trust-bar { display:flex; justify-content:center; gap:40px; padding:24px 5%; background:var(--white); border-bottom:1px solid rgba(0,0,0,.04); flex-wrap:wrap; }
+.trust-item { display:flex; align-items:center; gap:9px; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--text2); white-space:nowrap; font-weight:400; }
+.trust-item svg { width:17px; height:17px; stroke:var(--accent); fill:none; stroke-width:1.5; flex-shrink:0; }
+
+/* ===== SECTIONS ===== */
+.section { padding:80px 5%; }
+.section-white { background:var(--white); }
+.section-tag { font-size:11px; letter-spacing:5px; text-transform:uppercase; color:var(--accent); text-align:center; margin-bottom:14px; font-weight:500; }
+.section-title { font-family:var(--fd); font-size:38px; text-align:center; margin-bottom:14px; font-weight:400; line-height:1.15; }
+.section-sub { text-align:center; color:var(--text2); font-size:14px; max-width:520px; margin:0 auto 52px; line-height:1.75; font-weight:300; }
+
+/* ===== PRODUCT GRID ===== */
+.product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:22px; max-width:1140px; margin:0 auto; }
+.product-card { background:var(--white); border-radius:14px; overflow:hidden; position:relative; transition:transform .5s var(--ease), box-shadow .5s var(--ease); border:1px solid rgba(0,0,0,.03); }
+.product-card:hover { transform:translateY(-8px); box-shadow:0 24px 48px rgba(0,0,0,.09); }
+.product-img { background:var(--bg2); height:330px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.product-img img { width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease); }
+.product-card:hover .product-img img { transform:scale(1.06); }
+.product-badge { position:absolute; top:12px; left:12px; color:#fff; font-size:9px; letter-spacing:1.8px; text-transform:uppercase; padding:5px 14px; border-radius:24px; font-weight:500; z-index:2; }
+.badge-hot { background:var(--danger); }
+.badge-new { background:var(--gold); }
+.badge-sale { background:var(--accent); }
+.product-heart { position:absolute; top:12px; right:12px; width:36px; height:36px; background:rgba(255,255,255,.92); border-radius:50%; display:flex; align-items:center; justify-content:center; z-index:2; transition:all .3s var(--ease); border:none; }
+.product-heart:hover { background:#fff; transform:scale(1.12); }
+.product-heart.active svg { fill:var(--danger); stroke:var(--danger); }
+.product-heart svg { width:15px; height:15px; stroke:var(--text2); fill:none; stroke-width:1.5; }
+.product-info { padding:18px 20px 22px; }
+.product-name { font-size:15px; font-weight:500; margin-bottom:4px; }
+.product-desc { font-size:12px; color:var(--text2); margin-bottom:10px; font-weight:300; }
+.product-price { display:flex; align-items:center; gap:8px; }
+.price-current { font-size:18px; font-weight:500; color:var(--accent); }
+.price-original { font-size:13px; color:var(--text3); text-decoration:line-through; font-weight:300; }
+.product-stars { display:flex; align-items:center; gap:3px; margin-top:9px; }
+.product-stars svg { width:13px; height:13px; fill:var(--gold); }
+.product-stars span { font-size:11px; color:var(--text2); margin-left:4px; font-weight:300; }
+.product-atc { width:100%; padding:13px; background:transparent; border:1px solid var(--black); color:var(--black); font-size:11px; letter-spacing:2px; text-transform:uppercase; margin-top:14px; transition:all .3s var(--ease); font-weight:400; }
+.product-atc:hover { background:var(--black); color:#fff; }
+
+/* ===== URGENCY STRIP ===== */
+.urgency { background:var(--accent-light); padding:22px 5%; display:flex; justify-content:center; align-items:center; gap:28px; flex-wrap:wrap; }
+.urgency-text { font-size:12px; color:var(--accent); font-weight:500; letter-spacing:1.5px; text-transform:uppercase; }
+.timer { display:flex; gap:8px; align-items:center; }
+.timer-block { background:var(--black); color:#fff; padding:9px 14px; border-radius:7px; font-size:20px; font-weight:500; min-width:48px; text-align:center; font-variant-numeric:tabular-nums; }
+.timer-label { font-size:9px; color:var(--text2); text-transform:uppercase; letter-spacing:1px; text-align:center; margin-top:4px; }
+.timer-sep { font-size:22px; font-weight:500; color:var(--black); margin-top:-20px; }
+
+/* ===== BENEFITS ===== */
+.benefits-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; max-width:1040px; margin:0 auto; }
+.benefit-card { text-align:center; padding:36px 20px; transition:transform .3s var(--ease); }
+.benefit-card:hover { transform:translateY(-4px); }
+.benefit-icon { width:58px; height:58px; margin:0 auto 18px; background:var(--accent-light); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.benefit-icon svg { width:24px; height:24px; stroke:var(--accent); fill:none; stroke-width:1.5; }
+.benefit-title { font-size:15px; font-weight:500; margin-bottom:8px; }
+.benefit-text { font-size:13px; color:var(--text2); line-height:1.7; font-weight:300; }
+
+/* ===== REVIEWS ===== */
+.review-scroll { display:flex; gap:20px; overflow-x:auto; padding-bottom:16px; max-width:1140px; margin:0 auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.review-scroll::-webkit-scrollbar { display:none; }
+.review-card { min-width:320px; max-width:360px; background:var(--white); border-radius:14px; padding:26px; border:1px solid rgba(0,0,0,.03); flex-shrink:0; transition:transform .3s var(--ease); }
+.review-card:hover { transform:translateY(-5px); }
+.review-top { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.review-av { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:500; color:#fff; flex-shrink:0; }
+.review-name { font-size:14px; font-weight:500; }
+.review-loc { font-size:11px; color:var(--text3); font-weight:300; }
+.review-verified { font-size:9px; color:var(--accent); text-transform:uppercase; letter-spacing:1.2px; font-weight:500; }
+.review-stars { display:flex; gap:2px; margin-bottom:12px; }
+.review-stars svg { width:14px; height:14px; fill:var(--gold); }
+.review-text { font-size:13px; line-height:1.75; color:var(--text2); font-style:italic; font-weight:300; }
+.review-tag { display:inline-block; margin-top:12px; font-size:9px; background:var(--accent-light); color:var(--accent); padding:5px 14px; border-radius:14px; letter-spacing:1.2px; text-transform:uppercase; font-weight:500; }
+
+/* ===== COMMUNITY ===== */
+.community { background:var(--bg2); padding:80px 5%; text-align:center; }
+.community-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:14px; max-width:960px; margin:0 auto 44px; }
+.community-tile { background:var(--white); border-radius:14px; padding:24px 14px; display:flex; flex-direction:column; align-items:center; gap:7px; border:1px solid rgba(0,0,0,.03); transition:transform .3s var(--ease); }
+.community-tile:hover { transform:translateY(-4px); }
+.community-tile .initials { width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; color:#fff; }
+.community-tile .c-name { font-size:13px; font-weight:500; }
+.community-tile .c-loc { font-size:11px; color:var(--text2); font-weight:300; }
+.community-tile .c-quote { font-size:11px; color:var(--text2); font-style:italic; line-height:1.5; font-weight:300; }
+.community-counter { font-family:var(--fd); font-size:48px; color:var(--accent); margin-bottom:8px; font-weight:400; }
+.community-label { font-size:12px; color:var(--text2); letter-spacing:1.5px; text-transform:uppercase; font-weight:400; }
+
+/* ===== BELONG BANNER ===== */
+.belong { background:var(--black); color:#fff; padding:80px 5%; text-align:center; }
+.belong h2 { font-family:var(--fd); font-size:36px; font-weight:400; margin-bottom:16px; line-height:1.25; }
+.belong h2 em { color:var(--accent2); font-style:italic; }
+.belong p { font-size:14px; color:rgba(255,255,255,.5); max-width:500px; margin:0 auto 34px; line-height:1.75; font-weight:300; }
+.cta2 { display:inline-flex; gap:10px; align-items:center; background:var(--accent); color:#fff; padding:15px 40px; font-size:12px; letter-spacing:2.5px; text-transform:uppercase; transition:all .4s var(--ease); font-weight:400; }
+.cta2:hover { background:var(--accent2); transform:translateY(-3px); }
+
+/* ===== NEWSLETTER ===== */
+.newsletter { padding:80px 5%; text-align:center; }
+.email-form { max-width:460px; margin:0 auto; display:flex; border:1px solid rgba(0,0,0,.1); border-radius:10px; overflow:hidden; }
+.email-form input { flex:1; padding:15px 20px; border:none; font-size:14px; font-family:var(--ff); outline:none; background:var(--white); font-weight:300; }
+.email-form button { background:var(--black); color:#fff; padding:15px 30px; font-size:11px; letter-spacing:2.5px; text-transform:uppercase; font-family:var(--ff); white-space:nowrap; transition:background .3s; font-weight:400; }
+.email-form button:hover { background:var(--accent); }
+.email-note { margin-top:14px; font-size:11px; color:var(--text3); font-weight:300; }
+
+/* ===== FOOTER ===== */
+.footer { background:var(--black); color:rgba(255,255,255,.45); padding:52px 5% 32px; }
+.footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:40px; max-width:1140px; margin:0 auto 44px; }
+.footer-col h4 { color:#fff; font-family:var(--fd); font-size:16px; font-weight:400; margin-bottom:18px; }
+.footer-col a { display:block; font-size:13px; margin-bottom:10px; transition:color .2s; font-weight:300; }
+.footer-col a:hover { color:var(--accent2); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:24px; display:flex; justify-content:space-between; font-size:11px; flex-wrap:wrap; gap:12px; max-width:1140px; margin:0 auto; font-weight:300; }
+.footer-pays { display:flex; gap:7px; align-items:center; flex-wrap:wrap; }
+.footer-pays span { background:rgba(255,255,255,.08); padding:4px 10px; border-radius:4px; font-size:10px; color:rgba(255,255,255,.5); }
+.footer-canada { text-align:center; margin-top:28px; font-size:10px; color:rgba(255,255,255,.2); max-width:1140px; margin-left:auto; margin-right:auto; letter-spacing:.5px; }
+
+/* ===== CART DRAWER ===== */
+.cart-overlay { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:300; opacity:0; pointer-events:none; transition:opacity .3s var(--ease); }
+.cart-overlay.open { opacity:1; pointer-events:auto; }
+.cart-drawer { position:fixed; top:0; right:0; height:100%; width:100%; max-width:420px; background:var(--bg); z-index:301; transform:translateX(100%); transition:transform .4s var(--ease); display:flex; flex-direction:column; }
+.cart-drawer.open { transform:translateX(0); }
+.cart-header { display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border-bottom:1px solid rgba(0,0,0,.05); }
+.cart-header h2 { font-family:var(--fd); font-size:22px; font-weight:400; }
+.cart-close { font-size:28px; color:var(--text2); padding:4px; }
+.cart-shipping-bar { padding:14px 24px; background:var(--accent-light); }
+.cart-shipping-bar p { font-size:12px; text-align:center; color:var(--text2); font-weight:300; }
+.cart-shipping-bar strong { color:var(--accent); font-weight:500; }
+.shipping-progress { height:4px; background:var(--white); border-radius:2px; margin-top:8px; overflow:hidden; }
+.shipping-progress-fill { height:100%; background:var(--accent); border-radius:2px; transition:width .5s var(--ease); }
+.cart-items { flex:1; overflow-y:auto; padding:20px 24px; }
+.cart-empty { text-align:center; padding:48px 0; color:var(--text2); font-weight:300; }
+.cart-item { display:flex; gap:16px; padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid rgba(0,0,0,.05); }
+.cart-item-img { width:80px; height:96px; background:var(--bg2); border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.cart-item-img svg { opacity:.2; }
+.cart-item-info { flex:1; }
+.cart-item-title { font-size:14px; font-weight:500; margin-bottom:2px; }
+.cart-item-variant { font-size:12px; color:var(--text2); font-weight:300; }
+.cart-item-price { font-size:15px; font-weight:500; color:var(--accent); margin-top:4px; }
+.cart-qty { display:flex; align-items:center; border:1px solid rgba(0,0,0,.1); border-radius:6px; margin-top:8px; width:fit-content; }
+.cart-qty button { padding:6px 12px; font-size:14px; color:var(--text); }
+.cart-qty button:hover { background:var(--bg2); }
+.cart-qty span { padding:6px 14px; font-size:13px; font-variant-numeric:tabular-nums; }
+.cart-remove { font-size:10px; color:var(--text3); letter-spacing:1px; text-transform:uppercase; margin-top:6px; display:inline-block; }
+.cart-remove:hover { color:var(--danger); }
+.cart-footer { padding:20px 24px; border-top:1px solid rgba(0,0,0,.05); background:var(--white); }
+.cart-subtotal { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+.cart-subtotal-label { font-size:13px; color:var(--text2); font-weight:300; }
+.cart-subtotal-value { font-size:18px; font-weight:500; }
+.cart-tax-note { font-size:11px; color:var(--text3); margin-bottom:16px; font-weight:300; }
+.cart-checkout { display:block; width:100%; background:var(--black); color:#fff; text-align:center; padding:16px; font-size:12px; letter-spacing:2.5px; text-transform:uppercase; transition:background .3s; font-weight:400; }
+.cart-checkout:hover { background:var(--accent); }
+.cart-trust { text-align:center; margin-top:14px; font-size:10px; color:var(--text3); font-weight:300; }
+
+/* ===== SOCIAL PROOF POPUP ===== */
+.popup { position:fixed; bottom:20px; right:20px; background:var(--white); padding:14px 18px; border-radius:12px; box-shadow:0 6px 28px rgba(0,0,0,.14); font-size:12px; z-index:200; display:flex; align-items:center; gap:11px; opacity:0; pointer-events:none; transition:all .45s var(--ease); transform:translateY(20px); max-width:340px; }
+.popup.show { opacity:1; pointer-events:auto; transform:translateY(0); }
+.popup-av { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; color:#fff; font-weight:500; flex-shrink:0; }
+.popup-name { font-weight:500; font-size:13px; }
+.popup-action { color:var(--text2); font-size:11px; font-weight:300; }
+.popup-time { color:var(--accent); font-size:9px; text-transform:uppercase; letter-spacing:1.2px; font-weight:500; }
+.popup-close { position:absolute; top:4px; right:10px; font-size:16px; color:var(--text3); padding:4px; }
+
+/* ===== LIVE COUNTER ===== */
+.live-counter { position:fixed; bottom:20px; left:20px; background:var(--white); padding:11px 18px; border-radius:12px; box-shadow:0 4px 22px rgba(0,0,0,.1); font-size:12px; display:flex; align-items:center; gap:8px; z-index:200; opacity:0; transform:translateY(20px); animation:fadeUp .5s 2.5s var(--ease) forwards; font-weight:300; }
+.live-dot { width:7px; height:7px; background:var(--success); border-radius:50%; animation:pulse 1.5s infinite; }
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal { opacity:0; transform:translateY(28px); transition:all .7s var(--ease); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px) {
+  .hero h1 { font-size:44px; }
+}
+@media(max-width:768px) {
+  .nav-links { display:none; }
+  .mobile-toggle { display:flex; }
+  .hero { min-height:auto; }
+  .hero-content { padding:44px 5%; }
+  .hero h1 { font-size:36px; }
+  .hero-shapes { display:none; }
+  .trust-bar { gap:16px; padding:18px 5%; }
+  .trust-item { font-size:9px; }
+  .section { padding:56px 5%; }
+  .section-title { font-size:30px; }
+  .product-grid { grid-template-columns:repeat(2,1fr); gap:12px; }
+  .product-img { height:250px; }
+  .product-info { padding:14px 14px 18px; }
+  .product-name { font-size:13px; }
+  .price-current { font-size:15px; }
+  .urgency { flex-direction:column; gap:14px; }
+  .benefits-row { grid-template-columns:repeat(2,1fr); }
+  .belong h2 { font-size:28px; }
+  .community-counter { font-size:38px; }
+  .live-counter { display:none; }
+  .popup { left:10px; right:10px; bottom:10px; max-width:none; }
+  .email-form { flex-direction:column; border-radius:10px; }
+}
+@media(max-width:480px) {
+  .hero h1 { font-size:30px; }
+  .ann-bar { font-size:9px; letter-spacing:1.5px; padding:9px 10px; }
+  .product-img { height:200px; }
+  .product-atc { padding:10px; font-size:10px; }
+  .benefits-row { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== ANNOUNCEMENT BAR ===== -->
+<!-- EDIT: Change sale text, discount code, or disable by removing this div -->
+<div class="ann-bar">
+  <span class="ann-pulse"></span>
+  Flash sale — 40% off everything + free shipping across Canada
+  &nbsp;|&nbsp; Use code: <strong>SCULPT40</strong>
+  &nbsp;|&nbsp; Ends in <span id="annTimer">02:47:33</span>
+</div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <!-- EDIT: Change brand name -->
+    <a href="/" class="logo">Sculpt<span>Body</span></a>
+    <div class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#bestsellers">Bestsellers</a>
+      <a href="#story">Our Story</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#community">Community</a>
+    </div>
+    <div class="nav-icons">
+      <button class="nav-icon" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
+      <button class="nav-icon" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      <button class="nav-icon" id="cartToggle" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#shop" onclick="closeMobile()">Shop</a>
+  <a href="#bestsellers" onclick="closeMobile()">Bestsellers</a>
+  <a href="#story" onclick="closeMobile()">Our Story</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#community" onclick="closeMobile()">Community</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<!-- EDIT: Change headline, subtext, and CTA below -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Confidence starts here</div>
+    <h1>Every body deserves to feel <em>extraordinary</em></h1>
+    <p class="hero-desc">Join 247,000+ Canadian women who chose to sculpt their confidence. Premium compression shapewear designed for real bodies, real lives, real results.</p>
+    <a href="#shop" class="hero-cta">Shop the collection <span style="font-size:16px">&rarr;</span></a>
+    <div class="hero-social">
+      <div class="hero-avatars">
+        <div class="av" style="background:#B8704B">SK</div>
+        <div class="av" style="background:#C9A96E">JM</div>
+        <div class="av" style="background:#8B6E5A">AL</div>
+        <div class="av" style="background:#6B5E52">RP</div>
+        <div class="av" style="background:#D4946F">TC</div>
+      </div>
+      <span><strong style="font-weight:500">4.9</strong> from 12,400+ reviews</span>
+    </div>
+  </div>
+  <div class="hero-shapes">
+    <svg viewBox="0 0 400 500"><ellipse cx="200" cy="250" rx="160" ry="220" fill="rgba(184,112,75,.2)"/><ellipse cx="180" cy="230" rx="120" ry="180" fill="rgba(184,112,75,.15)"/><ellipse cx="220" cy="270" rx="100" ry="150" fill="rgba(184,112,75,.1)"/></svg>
+  </div>
+</section>
+
+<!-- ===== TRUST BAR ===== -->
+<div class="trust-bar">
+  <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>60-day guarantee</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Free returns</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>As seen in Vogue</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>247K+ community</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Ships across Canada</div>
+</div>
+
+<!-- ===== PRODUCT GRID ===== -->
+<section class="section" id="shop">
+  <div class="section-tag">Shop all</div>
+  <div class="section-title">Loved by thousands</div>
+  <div class="section-sub">The pieces our community can't stop raving about. Designed for all-day comfort, invisible under any outfit, and shipped free across Canada.</div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- ===== URGENCY STRIP ===== -->
+<div class="urgency">
+  <div class="urgency-text">Flash sale ends in</div>
+  <div class="timer">
+    <div><div class="timer-block" id="tH">02</div><div class="timer-label">Hours</div></div>
+    <span class="timer-sep">:</span>
+    <div><div class="timer-block" id="tM">47</div><div class="timer-label">Mins</div></div>
+    <span class="timer-sep">:</span>
+    <div><div class="timer-block" id="tS">33</div><div class="timer-label">Secs</div></div>
+  </div>
+  <div class="urgency-text">Only <span id="stockCount">127</span> units left at this price</div>
+</div>
+
+<!-- ===== BENEFITS ===== -->
+<section class="section section-white" id="story">
+  <div class="section-tag reveal">Why us</div>
+  <div class="section-title reveal">Designed different</div>
+  <div class="section-sub reveal">We obsessed over every detail so you don't have to think twice about comfort, fit, or confidence.</div>
+  <div class="benefits-row">
+    <div class="benefit-card reveal"><div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="benefit-title">Medical-grade compression</div><div class="benefit-text">Proprietary SmartSculpt fabric with targeted compression zones that shape without squeezing.</div></div>
+    <div class="benefit-card reveal"><div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="benefit-title">Invisible under anything</div><div class="benefit-text">Laser-cut edges and bonded seams mean zero visible lines under your tightest dress.</div></div>
+    <div class="benefit-card reveal"><div class="benefit-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div class="benefit-title">All-day breathable</div><div class="benefit-text">Moisture-wicking micro-mesh panels keep you cool from morning meetings to midnight events.</div></div>
+    <div class="benefit-card reveal"><div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="benefit-title">Size-inclusive (XS–5XL)</div><div class="benefit-text">Every body is a sculpt body. Confidence has no size limit.</div></div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="section" id="reviews">
+  <div class="section-tag reveal">Real stories</div>
+  <div class="section-title reveal">The sculpt sisterhood speaks</div>
+  <div class="section-sub reveal">Don't take our word for it. Here's what Canadian women are saying.</div>
+  <div class="review-scroll" id="reviewScroll"></div>
+</section>
+
+<!-- ===== COMMUNITY ===== -->
+<section class="community" id="community">
+  <div class="section-tag reveal">You belong here</div>
+  <div class="section-title reveal">Join the sculpt sisterhood</div>
+  <div class="section-sub reveal">A growing movement of Canadian women who lift each other up — and look incredible doing it.</div>
+  <div class="community-grid" id="communityGrid"></div>
+  <div class="community-counter" id="memberCount">247,382</div>
+  <div class="community-label">Women strong and counting</div>
+</section>
+
+<!-- ===== BELONG BANNER ===== -->
+<section class="belong">
+  <h2>You're not just buying shapewear.<br>You're joining a <em>movement</em>.</h2>
+  <p>Every order includes access to our private community, exclusive member drops, and the confidence that 247,000+ Canadian women have your back.</p>
+  <a href="#shop" class="cta2">Become a sculpt sister &rarr;</a>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter">
+  <div class="section-tag">Email exclusive</div>
+  <div class="section-title">Get 15% off your first order</div>
+  <div class="section-sub">Plus early access to drops, member-only pricing, and weekly confidence boosts.</div>
+  <div class="email-form">
+    <input type="email" id="emailInput" placeholder="Enter your email" aria-label="Email address">
+    <button id="emailBtn">Join us</button>
+  </div>
+  <div class="email-note">Join 47,000+ subscribers. Unsubscribe anytime.</div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col"><h4>Shop</h4><a href="#">Bestsellers</a><a href="#">New arrivals</a><a href="#">Bodysuits</a><a href="#">Waist trainers</a><a href="#">Shorts & thigh</a><a href="#">Bundles</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="#">Our story</a><a href="#">Community</a><a href="#">Sustainability</a><a href="#">Press</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="#">Size guide</a><a href="#">Shipping & returns</a><a href="#">FAQ</a><a href="#">Contact us</a><a href="#">Track order</a></div>
+    <div class="footer-col"><h4>Follow the movement</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a><a href="#">Pinterest</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 SculptBody. All rights reserved.</span>
+    <div class="footer-pays"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>PayPal</span><span>Afterpay</span><span>Klarna</span></div>
+  </div>
+  <div class="footer-canada">Proudly shipping across Canada &nbsp; | &nbsp; All prices in CAD &nbsp; | &nbsp; Duties & taxes included</div>
+</footer>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>Your bag (<span id="cartHeaderCount">0</span>)</h2>
+    <button class="cart-close" id="cartClose">&times;</button>
+  </div>
+  <div class="cart-shipping-bar">
+    <p id="shippingMsg">Add <strong>$75.00</strong> more for FREE shipping</p>
+    <div class="shipping-progress"><div class="shipping-progress-fill" id="shippingFill" style="width:0%"></div></div>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Your bag is empty</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal"><span class="cart-subtotal-label">Subtotal</span><span class="cart-subtotal-value" id="cartTotal">$0.00</span></div>
+    <div class="cart-tax-note">Shipping & taxes calculated at checkout</div>
+    <a href="#" class="cart-checkout" id="checkoutBtn">Checkout</a>
+    <div class="cart-trust">Secure checkout &nbsp;|&nbsp; 60-day guarantee &nbsp;|&nbsp; Free returns</div>
+  </div>
+</div>
+
+<!-- ===== SOCIAL PROOF POPUP ===== -->
+<div class="popup" id="popup">
+  <div class="popup-av" id="popupAv">SK</div>
+  <div><div class="popup-name" id="popupName">Sarah from Toronto</div><div class="popup-action" id="popupAction">just purchased SculptCore Bodysuit</div><div class="popup-time" id="popupTime">2 min ago</div></div>
+  <button class="popup-close" onclick="document.getElementById('popup').classList.remove('show')">&times;</button>
+</div>
+
+<!-- ===== LIVE COUNTER ===== -->
+<div class="live-counter"><div class="live-dot"></div><span id="liveText">342 people shopping right now</span></div>
+
+<script>
+/* ============================================
+   SCULPTBODY — COMPLETE JAVASCRIPT
+   ============================================ */
+
+/* ===== EDIT: SHOPIFY CONFIG ===== */
+/* Add these when you're ready to connect Shopify */
+const SHOPIFY_DOMAIN = ''; /* e.g., 'your-store.myshopify.com' */
+const SHOPIFY_TOKEN = '';  /* Your Storefront API access token */
+const FB_PIXEL_ID = '';    /* Your Facebook Pixel ID */
+
+/* ===== EDIT: PRODUCT DATA ===== */
+/* These display when Shopify isn't connected. Edit freely. */
+/* All prices in CAD */
+const PRODUCTS = [
+  { id:'sculptcore-bodysuit', name:'SculptCore Bodysuit', desc:'Full-body compression, invisible seams', price:72.99, was:119.99, badge:'Selling fast', badgeType:'hot', rating:4.9, reviews:4280, sizes:['XS','S','M','L','XL','2XL','3XL','4XL','5XL'], img:'' },
+  { id:'waist-cincher-pro', name:'Waist Cincher Pro', desc:'3-layer compression, boned support', price:54.99, was:89.99, badge:'-40%', badgeType:'sale', rating:4.9, reviews:3912, sizes:['XS','S','M','L','XL','2XL','3XL'], img:'' },
+  { id:'bbl-sculpt-shorts', name:'BBL Sculpt Shorts', desc:'Butt-lifting, tummy control', price:59.99, was:99.99, badge:'New drop', badgeType:'new', rating:4.8, reviews:2147, sizes:['S','M','L','XL','2XL','3XL'], img:'' },
+  { id:'invisible-thigh-shaper', name:'Invisible Thigh Shaper', desc:'Seamless, anti-roll, all-day wear', price:46.99, was:79.99, badge:'-40%', badgeType:'sale', rating:4.9, reviews:1890, sizes:['S','M','L','XL','2XL'], img:'' },
+  { id:'snatch-waist-vest', name:'Snatch Waist Trainer Vest', desc:'Zipper front, double compression', price:64.99, was:109.99, badge:'TikTok viral', badgeType:'hot', rating:4.8, reviews:6340, sizes:['S','M','L','XL','2XL','3XL'], img:'' },
+  { id:'seamless-bodysuit', name:'Seamless Sculpt Bodysuit', desc:'Built-in bra, plunge neckline', price:59.99, was:97.99, badge:'Staff pick', badgeType:'sale', rating:4.9, reviews:2891, sizes:['XS','S','M','L','XL','2XL'], img:'' },
+  { id:'sculptsmooth-dress', name:'SculptSmooth Dress', desc:'Built-in compression slip dress', price:104.99, was:169.99, badge:'Exclusive', badgeType:'new', rating:4.9, reviews:987, sizes:['XS','S','M','L','XL'], img:'' },
+  { id:'sculptlift-leggings', name:'SculptLift Leggings', desc:'Compression leggings, butt-lift seams', price:54.99, was:89.99, badge:'Trending', badgeType:'hot', rating:4.8, reviews:3780, sizes:['XS','S','M','L','XL','2XL'], img:'' },
+  { id:'everyday-brief', name:'Everyday Sculpt Brief', desc:'High-waist, no-dig comfort', price:34.99, was:57.99, badge:'Bestseller', badgeType:'hot', rating:4.8, reviews:5210, sizes:['XS','S','M','L','XL','2XL','3XL','4XL'], img:'' },
+  { id:'postpartum-wrap', name:'Postpartum Recovery Wrap', desc:'Gentle support, adjustable', price:67.99, was:114.99, badge:"Mom's fave", badgeType:'new', rating:4.9, reviews:3421, sizes:['S/M','L/XL','2XL/3XL'], img:'' },
+  { id:'complete-kit', name:'The Complete Sculpt Kit', desc:'Bodysuit + shorts + leggings', price:144.99, was:192.97, badge:'Save 25%', badgeType:'sale', rating:4.9, reviews:1245, sizes:['S','M','L','XL'], img:'' },
+  { id:'sculpt-cami', name:'SculptSmooth Cami', desc:'Smoothing camisole, built-in bra', price:39.99, was:67.99, badge:'-40%', badgeType:'sale', rating:4.8, reviews:1563, sizes:['XS','S','M','L','XL','2XL'], img:'' },
+];
+
+const REVIEWS_DATA = [
+  { name:'Sarah K.', initials:'SK', color:'#B8704B', loc:'Toronto, ON', text:"I wore this to my best friend's wedding and got SO many compliments on how snatched I looked. I literally forgot I was wearing it by hour 3. Game changer!", product:'SculptCore Bodysuit' },
+  { name:'Maria J.', initials:'MJ', color:'#C9A96E', loc:'Vancouver, BC', text:"Size 2XL and this fits like a DREAM. Finally a brand that doesn't treat plus-size as an afterthought. The compression is perfect — firm but never painful.", product:'Waist Cincher Pro' },
+  { name:'Ashley T.', initials:'AT', color:'#8B6E5A', loc:'Montreal, QC', text:"Postpartum body confidence? This brand GETS IT. I feel like myself again. The BBL shorts gave me my pre-baby shape back. Every new mom needs this.", product:'BBL Sculpt Shorts' },
+  { name:'Lauren P.', initials:'LP', color:'#D4946F', loc:'Calgary, AB', text:"I tried every brand out there. SculptBody is in another league. Better compression, softer fabric, and half the price. I'm telling ALL my friends.", product:'Invisible Thigh Shaper' },
+  { name:'Destiny M.', initials:'DM', color:'#6B5E52', loc:'Ottawa, ON', text:"These are the first shapewear that doesn't roll down on my 3XL body. I cried happy tears. Thank you for designing for bigger bodies.", product:'Everyday Sculpt Brief' },
+  { name:'Priya S.', initials:'PS', color:'#B8704B', loc:'Mississauga, ON', text:"The leggings are UNREAL. Bought them for the gym and now I wear them everywhere. The butt lift is incredible and they're SO comfortable.", product:'SculptLift Leggings' },
+  { name:'Keisha W.', initials:'KW', color:'#8B6E5A', loc:'Edmonton, AB', text:"The waist trainer vest from TikTok actually lives up to the hype. The zipper makes it easy to put on and the compression is incredible.", product:'Snatch Waist Trainer Vest' },
+  { name:'Rachel M.', initials:'RM', color:'#C9A96E', loc:'Winnipeg, MB', text:"The sculpt dress is EVERYTHING. Wore it to a gala — no shapewear needed underneath because it IS the shapewear. Mind blown.", product:'SculptSmooth Dress' },
+];
+
+const COMMUNITY_DATA = [
+  { initials:'JR', color:'#B8704B', name:'Jessica R.', loc:'Toronto, ON', quote:'Found my people!' },
+  { initials:'DP', color:'#C9A96E', name:'Diana P.', loc:'Vancouver, BC', quote:'Body confidence unlocked' },
+  { initials:'KW', color:'#8B6E5A', name:'Keisha W.', loc:'Montreal, QC', quote:'Obsessed is an understatement' },
+  { initials:'RM', color:'#6B5E52', name:'Rachel M.', loc:'Calgary, AB', quote:"Why didn't I find this sooner?" },
+  { initials:'SL', color:'#D4946F', name:'Samantha L.', loc:'Ottawa, ON', quote:'My confidence secret weapon' },
+  { initials:'NB', color:'#B8704B', name:'Nicole B.', loc:'Halifax, NS', quote:'Never going back' },
+];
+
+const POPUPS = [
+  { initials:'SK', bg:'#B8704B', name:'Sarah from Toronto', action:'just purchased SculptCore Bodysuit', time:'2 min ago' },
+  { initials:'MJ', bg:'#C9A96E', name:'Maria from Vancouver', action:'just purchased Waist Cincher Pro', time:'4 min ago' },
+  { initials:'KW', bg:'#8B6E5A', name:'Keisha from Montreal', action:'just added BBL Sculpt Shorts to cart', time:'1 min ago' },
+  { initials:'LP', bg:'#D4946F', name:'Lauren from Calgary', action:'just purchased 3 items', time:'3 min ago' },
+  { initials:'TC', bg:'#6B5E52', name:'Tanya from Edmonton', action:'just joined the community', time:'5 min ago' },
+  { initials:'DM', bg:'#B8704B', name:'Destiny from Ottawa', action:'just bought The Complete Sculpt Kit', time:'1 min ago' },
+  { initials:'PS', bg:'#C9A96E', name:'Priya from Mississauga', action:'just purchased SculptLift Leggings', time:'6 min ago' },
+];
+
+/* ===== HELPERS ===== */
+const $ = s => document.getElementById(s);
+const fmt = n => new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}).format(n);
+const star = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#C9A96E"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+const heart = '<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+
+/* ===== RENDER PRODUCTS ===== */
+function renderProducts(){
+  const g=$('productGrid'); if(!g) return;
+  g.innerHTML = PRODUCTS.map((p,i) => `
+    <div class="product-card reveal" style="transition-delay:${i*.06}s" data-id="${p.id}">
+      <div class="product-img">
+        <span class="product-badge badge-${p.badgeType}">${p.badge}</span>
+        <button class="product-heart" onclick="event.stopPropagation();this.classList.toggle('active')">${heart}</button>
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : `<svg width="70" height="70" viewBox="0 0 100 100" style="opacity:.18"><rect x="20" y="15" width="60" height="70" rx="20" fill="#B8704B"/><rect x="30" y="10" width="40" height="30" rx="12" fill="#B8704B" opacity=".6"/></svg>`}
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-price"><span class="price-current">${fmt(p.price)}</span><span class="price-original">${fmt(p.was)}</span></div>
+        <div class="product-stars">${star.repeat(5)}<span>${p.reviews.toLocaleString()} reviews</span></div>
+        <button class="product-atc" onclick="addToCart('${p.id}')">Add to bag</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ===== RENDER REVIEWS ===== */
+function renderReviews(){
+  const s=$('reviewScroll'); if(!s) return;
+  s.innerHTML = REVIEWS_DATA.map(r => `
+    <div class="review-card">
+      <div class="review-top"><div class="review-av" style="background:${r.color}">${r.initials}</div><div><div class="review-name">${r.name}</div><div class="review-loc">${r.loc}</div><div class="review-verified">Verified buyer</div></div></div>
+      <div class="review-stars">${star.repeat(5)}</div>
+      <div class="review-text">"${r.text}"</div>
+      <span class="review-tag">Purchased: ${r.product}</span>
+    </div>
+  `).join('');
+}
+
+/* ===== RENDER COMMUNITY ===== */
+function renderCommunity(){
+  const g=$('communityGrid'); if(!g) return;
+  g.innerHTML = COMMUNITY_DATA.map(m => `
+    <div class="community-tile"><div class="initials" style="background:${m.color}">${m.initials}</div><div class="c-name">${m.name}</div><div class="c-loc">${m.loc}</div><div class="c-quote">"${m.quote}"</div></div>
+  `).join('');
+}
+
+/* ===== CART ===== */
+let cart = [];
+function updateCartUI(){
+  const count = cart.reduce((a,b)=>a+b.qty,0);
+  const total = cart.reduce((a,b)=>a+(b.price*b.qty),0);
+  $('cartCount').textContent = count;
+  $('cartHeaderCount').textContent = count;
+  $('cartTotal').textContent = fmt(total);
+  
+  /* Shipping bar */
+  const remaining = Math.max(0, 75-total);
+  if(remaining <= 0){
+    $('shippingMsg').innerHTML = '<strong style="color:var(--accent)">&#10003; You\'ve unlocked FREE shipping!</strong>';
+    $('shippingFill').style.width = '100%';
+  } else {
+    $('shippingMsg').innerHTML = `Add <strong>${fmt(remaining)}</strong> more for FREE shipping`;
+    $('shippingFill').style.width = `${Math.min((total/75)*100,100)}%`;
+  }
+  
+  /* Items */
+  const ci = $('cartItems');
+  const cf = $('cartFooter');
+  if(cart.length === 0){
+    ci.innerHTML = '<div class="cart-empty">Your bag is empty</div>';
+    cf.style.display = 'none';
+  } else {
+    cf.style.display = 'block';
+    ci.innerHTML = cart.map((item,idx) => `
+      <div class="cart-item">
+        <div class="cart-item-img"><svg width="32" height="32" viewBox="0 0 100 100" style="opacity:.2"><rect x="20" y="15" width="60" height="70" rx="20" fill="#B8704B"/></svg></div>
+        <div class="cart-item-info">
+          <div class="cart-item-title">${item.name}</div>
+          <div class="cart-item-variant">${item.size}</div>
+          <div class="cart-item-price">${fmt(item.price)}</div>
+          <div class="cart-qty">
+            <button onclick="updateQty(${idx},-1)">-</button>
+            <span>${item.qty}</span>
+            <button onclick="updateQty(${idx},1)">+</button>
+          </div>
+          <button class="cart-remove" onclick="removeFromCart(${idx})">Remove</button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function addToCart(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  const size = p.sizes[Math.floor(p.sizes.length/2)]; /* Default to middle size */
+  const existing = cart.find(x=>x.id===id && x.size===size);
+  if(existing) existing.qty++;
+  else cart.push({id:p.id, name:p.name, price:p.price, size, qty:1});
+  updateCartUI();
+  openCart();
+  
+  /* Feedback on button */
+  const btn = document.querySelector(`[data-id="${id}"] .product-atc`);
+  if(btn){ const orig=btn.textContent; btn.textContent='Added ✓'; btn.style.background='var(--black)'; btn.style.color='#fff'; setTimeout(()=>{btn.textContent=orig;btn.style.background='';btn.style.color='';},1500); }
+  
+  /* FB Pixel */
+  if(window.fbq) fbq('track','AddToCart',{content_name:p.name,value:p.price,currency:'CAD'});
+}
+
+function updateQty(idx,delta){
+  cart[idx].qty += delta;
+  if(cart[idx].qty < 1) cart.splice(idx,1);
+  updateCartUI();
+}
+
+function removeFromCart(idx){
+  cart.splice(idx,1);
+  updateCartUI();
+}
+
+function openCart(){ $('cartOverlay').classList.add('open'); $('cartDrawer').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeCart(){ $('cartOverlay').classList.remove('open'); $('cartDrawer').classList.remove('open'); document.body.style.overflow=''; }
+
+/* ===== COUNTDOWN TIMER ===== */
+let totalSec = 2*3600+47*60+33;
+function tick(){
+  if(totalSec<=0) return;
+  totalSec--;
+  const h=String(Math.floor(totalSec/3600)).padStart(2,'0');
+  const m=String(Math.floor((totalSec%3600)/60)).padStart(2,'0');
+  const s=String(totalSec%60).padStart(2,'0');
+  if($('tH'))$('tH').textContent=h;
+  if($('tM'))$('tM').textContent=m;
+  if($('tS'))$('tS').textContent=s;
+  if($('annTimer'))$('annTimer').textContent=`${h}:${m}:${s}`;
+}
+
+/* ===== LIVE COUNTERS ===== */
+let memberCount=247382, stockCount=127;
+function tickMembers(){ memberCount+=Math.floor(Math.random()*3); if($('memberCount'))$('memberCount').textContent=memberCount.toLocaleString(); }
+function tickStock(){ if(stockCount>80) stockCount-=Math.floor(Math.random()*3); if($('stockCount'))$('stockCount').textContent=stockCount; }
+function tickLive(){ if($('liveText'))$('liveText').textContent=(330+Math.floor(Math.random()*40))+' people shopping right now'; }
+
+/* ===== SOCIAL PROOF POPUPS ===== */
+let pIdx=0;
+function showPopup(){
+  const p=POPUPS[pIdx%POPUPS.length]; pIdx++;
+  $('popupAv').textContent=p.initials; $('popupAv').style.background=p.bg;
+  $('popupName').textContent=p.name; $('popupAction').textContent=p.action; $('popupTime').textContent=p.time;
+  $('popup').classList.add('show');
+  setTimeout(()=>$('popup').classList.remove('show'),4500);
+}
+
+/* ===== SCROLL REVEAL ===== */
+function initReveal(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }});
+  },{threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+/* ===== NAVBAR SCROLL ===== */
+function initNavScroll(){
+  window.addEventListener('scroll',()=>{
+    $('navbar').classList.toggle('scrolled', window.scrollY>50);
+  },{passive:true});
+}
+
+/* ===== MOBILE MENU ===== */
+function initMobile(){
+  $('mobileToggle').addEventListener('click',()=>{
+    $('mobileMenu').classList.toggle('active');
+    document.body.style.overflow = $('mobileMenu').classList.contains('active') ? 'hidden' : '';
+  });
+}
+function closeMobile(){ $('mobileMenu').classList.remove('active'); document.body.style.overflow=''; }
+
+/* ===== EMAIL SIGNUP ===== */
+function initEmail(){
+  $('emailBtn').addEventListener('click',()=>{
+    const v=$('emailInput').value.trim();
+    if(v && v.includes('@')){
+      $('emailInput').value='';
+      $('emailBtn').textContent='Joined ✓';
+      $('emailBtn').style.background='var(--success)';
+      setTimeout(()=>{$('emailBtn').textContent='Join us';$('emailBtn').style.background='';},2500);
+      if(window.fbq) fbq('track','Lead',{content_name:'Email Signup'});
+    }
+  });
+  $('emailInput').addEventListener('keypress',e=>{ if(e.key==='Enter') $('emailBtn').click(); });
+}
+
+/* ===== FACEBOOK PIXEL ===== */
+function initPixel(){
+  if(!FB_PIXEL_ID) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',FB_PIXEL_ID); fbq('track','PageView');
+}
+
+/* ===== INIT ===== */
+document.addEventListener('DOMContentLoaded',function(){
+  renderProducts();
+  renderReviews();
+  renderCommunity();
+  updateCartUI();
+  initReveal();
+  initNavScroll();
+  initMobile();
+  initEmail();
+  initPixel();
+  
+  /* Cart events */
+  $('cartToggle').addEventListener('click', openCart);
+  $('cartClose').addEventListener('click', closeCart);
+  $('cartOverlay').addEventListener('click', closeCart);
+  
+  /* Timers */
+  setInterval(tick, 1000);
+  setInterval(tickMembers, 5000);
+  setInterval(tickStock, 15000);
+  setInterval(tickLive, 8000);
+  
+  /* Social proof popups */
+  setTimeout(()=>{ showPopup(); setInterval(showPopup, 12000); }, 5000);
+});
+</script>
+</body>
+</html>
